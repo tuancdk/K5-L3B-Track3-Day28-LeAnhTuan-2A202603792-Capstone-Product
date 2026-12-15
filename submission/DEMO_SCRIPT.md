@@ -36,5 +36,4 @@ python demo_case.py C-010
 
 ## Video dự phòng
 
-<!-- Quay nhịp 2 và nhịp 3, tối đa 6 phút, rồi dán link vào đây. -->
-_(điền)_
+Nhịp 2 và nhịp 3: https://drive.google.com/file/d/1cIF-DskNMEkA_cbGgPB2oFA97oqjdq7G/view?usp=sharing
