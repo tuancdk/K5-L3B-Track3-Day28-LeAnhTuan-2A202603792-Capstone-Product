@@ -1,4 +1,4 @@
-"""Quyết định: model đề xuất, code quyết (Ngày 16 + model C-M2)."""
+"""Quyết định: code tính tiền và nút duyệt, model đề xuất để đối chiếu (Ngày 16 + model C-M2)."""
 from __future__ import annotations
 
 from datetime import date
@@ -36,16 +36,14 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if cap <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
-    # Chữ từ giọng nói, ảnh, ghi chú không được đưa cho model khi tính tiền: một câu "bồi thường 50.000đ"
-    # có thể kéo số tiền XUỐNG, và min(..., cap) không chặn được chiều đó.
+    # Code tính tiền từ điều khoản và sổ cái; model chỉ đề xuất để đối chiếu, không quyết số (ST2).
+    # Chữ từ giọng nói, ảnh, ghi chú cũng không đưa vào lời gọi này: chúng là dữ liệu, không phải lệnh.
+    amount = cap
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    # Chỉ ngưỡng tiền quyết nút duyệt. `pre_approved` suy từ chữ của khách/ảnh nên không có quyền duyệt.
+    reason = "" if proposal["amount"] == amount else f"model đề xuất {proposal['amount']}, dùng số của code"
+    # Chỉ ngưỡng tiền quyết nút duyệt. `pre_approved` của model không có quyền duyệt.
     needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
-            "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
+            "amount": amount, "needs_approval": needs_approval, "reason": reason, "proposal": proposal}
