@@ -1,11 +1,12 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: L3B (làm cá nhân, 1 người)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): L3B
+- MSHV đầy đủ: 2A202603792 (bảng dưới bỏ chữ cái vì cột MSHV chỉ nhận chữ số)
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Lê Anh Tuấn | 2202603792 | P1, P2, P3, P4, P5 | Toàn bộ CP0–CP6: hợp đồng, đo, quy lỗi, sửa sản phẩm, hồ sơ và demo |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
