@@ -1,6 +1,7 @@
 # Thành viên và phân công · Day 28 Track 3
 
 - Tên nhóm: L3B (làm cá nhân, 1 người)
+- Lab coach và BTC đã cho phép làm cá nhân, nên mục "≥ 3 thành viên" của `submit-check` báo chưa đạt là đã biết trước.
 - Mã nhóm (ghi giống hệt trong `TEAM.txt`): L3B
 - MSHV đầy đủ: 2A202603792 (bảng dưới bỏ chữ cái vì cột MSHV chỉ nhận chữ số)
 
